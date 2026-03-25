@@ -9,6 +9,7 @@ services:
       GITEA__server__ROOT_URL: "${GITEA__server__ROOT_URL:-https://gate.teraai.cn/gitea/}"
       GITEA__server__SSH_DOMAIN: "${GITEA__server__SSH_DOMAIN:-gate.teraai.cn}"
       GITEA__server__SSH_PORT: "${GITEA__server__SSH_PORT:-222}"
+      GITEA__packages__ENABLED: "${GITEA__packages__ENABLED:-true}"
       GITEA__service__DISABLE_REGISTRATION: "${GITEA__service__DISABLE_REGISTRATION:-true}"
       GITEA__database__DB_TYPE: postgres
       GITEA__database__HOST: "${GITEA__database__HOST:-100.101.7.100:5432}"
