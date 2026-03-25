@@ -11,4 +11,5 @@ This repository owns the Gitea container that runs on the internal machine and s
 - Gitea subpath mode depends on both sides being aligned: Gitea needs the `ROOT_URL` above, and NestGate must proxy `/gitea/` with `strip_prefix: true` so `/gitea/...` is forwarded upstream as `/...`.
 - `GITEA__server__SSH_PORT=222` is set so displayed SSH clone URLs match the exposed container port. If you do not plan to expose SSH publicly, prefer HTTPS clone URLs or provide separate TCP forwarding for port `222`.
 - Redis authentication is required; replace `REPLACE_ME` in `.env` with the real password before starting Gitea.
-- If you later enable the Gitea container registry, review the reverse-proxy requirements for `/v2` as part of the gateway configuration instead of assuming the basic `/gitea/` proxy rules are sufficient.
+- Package and container registry support is enabled via `GITEA__packages__ENABLED=true`.
+- The container registry uses the same host root path (`/v2/`), so the gateway must proxy `/v2/` to the Gitea container without adding or stripping the `/gitea/` subpath.
