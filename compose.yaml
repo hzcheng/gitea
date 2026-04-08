@@ -20,6 +20,13 @@ services:
       GITEA__cache__HOST: "${GITEA__cache__HOST:-redis://:change-me@100.101.7.100:6379/1?pool_size=100&idle_timeout=180s}"
       GITEA__session__PROVIDER: redis
       GITEA__session__PROVIDER_CONFIG: "${GITEA__session__PROVIDER_CONFIG:-redis://:change-me@100.101.7.100:6379/1?pool_size=100&idle_timeout=180s}"
+      PROXY: "${PROXY:-}"
+      HTTP_PROXY: "${PROXY:-}"
+      HTTPS_PROXY: "${PROXY:-}"
+      ALL_PROXY: "${PROXY:-}"
+      http_proxy: "${PROXY:-}"
+      https_proxy: "${PROXY:-}"
+      all_proxy: "${PROXY:-}"
     ports:
       - "3000:3000"
       - "222:22"
